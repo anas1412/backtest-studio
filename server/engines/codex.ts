@@ -27,9 +27,9 @@ export const codexEngine: Engine = {
     if (!b) throw new Error("Codex CLI is not installed");
     const args = [b, "exec"];
     if (ctx.session) args.push("resume", ctx.session);
-    args.push("--json", "--skip-git-repo-check", "--sandbox", "workspace-write");
+    args.push("--json", "--skip-git-repo-check", "-c", "sandbox_mode=workspace-write");
     if (ctx.model && ctx.model !== "default") args.push("--model", ctx.model);
-    if (ctx.effort) args.push("-c", `model_reasoning_effort="${ctx.effort}"`);
+    if (ctx.effort) args.push("-c", `model_reasoning_effort=${ctx.effort}`);
     args.push("--", ctx.message);
 
     let finished = false;
