@@ -27,13 +27,13 @@ export const codexEngine: Engine = {
     if (!b) throw new Error("Codex CLI is not installed");
     const args = [b, "exec"];
     if (ctx.session) args.push("resume", ctx.session);
-    args.push("--json", "--skip-git-repo-check", "--sandbox", "workspace-write");
+    args.push("--json", "--skip-git-repo-check", "-c", "sandbox_mode=workspace-write");
     if (ctx.model && ctx.model !== "default") args.push("--model", ctx.model);
-    if (ctx.effort) args.push("-c", `model_reasoning_effort="${ctx.effort}"`);
-    args.push("--", ctx.message);
+    if (ctx.effort) args.push("-c", `model_reasoning_effort=${ctx.effort}`);
+    args.push("--", "-");
 
     let finished = false;
-    const r = await runJsonLines(args, { signal: ctx.signal }, (ev) => {
+    const r = await runJsonLines(args, { signal: ctx.signal, stdin: ctx.message }, (ev) => {
       const it = ev.item ?? {};
       if (ev.type === "thread.started" && ev.thread_id) ctx.setSession(ev.thread_id);
       if (ev.type === "item.started" && it.type === "command_execution") ctx.emit({ kind: "tool", id: it.id, name: "Bash", input: { command: it.command } });
