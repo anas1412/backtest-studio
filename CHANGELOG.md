@@ -6,6 +6,8 @@ and what the app shows when it offers the update.
 
 ## Unreleased
 
+## 0.1.5 — 2026-12-01
+
 - Codex: resuming a chat no longer fails (resume rejected the `--sandbox` flag), and on Windows a reasoning-effort setting no longer breaks `codex.cmd`.
 
 ## 0.1.4 — 2026-10-30
